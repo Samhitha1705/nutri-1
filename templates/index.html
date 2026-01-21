@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NutriSense AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    {% set hour = now.hour %}
+    <h1>🥗 Welcome to NutriSense AI</h1>
+    <p>
+        {% if hour < 12 %}
+            Good Morning!
+        {% elif hour < 17 %}
+            Good Afternoon!
+        {% else %}
+            Good Evening!
+        {% endif %}
+    </p>
+    <p>Track your BMI, get personalized diet recommendations, and monitor your health metrics!</p>
+    <a href="/login"><button>Login</button></a>
+    <a href="/register"><button>Register</button></a>
+</div>
+</body>
+</html>

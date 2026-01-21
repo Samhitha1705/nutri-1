@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - NutriSense AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Create Your Account</h2>
+    <p>Register once and start tracking your BMI and health metrics!</p>
+
+    <form method="POST" action="/register">
+        <label>Name:</label>
+        <input type="text" name="name" placeholder="Your full name" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="example@email.com" required>
+
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="Create a password" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" placeholder="Your age" required>
+
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p style="text-align:center; margin-top:15px;">
+        Already have an account? <a href="/login">Login here</a>
+    </p>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>History</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+<h2>Your BMI History</h2>
+
+<a href="/dashboard"><button>Back to Dashboard</button></a>
+
+<table border="1">
+<tr>
+<th>Date</th>
+<th>Height</th>
+<th>Weight</th>
+<th>BMI</th>
+<th>Category</th>
+<th>Activity</th>
+<th>Calories</th>
+<th>BP</th>
+<th>Sugar</th>
+<th>Thyroid</th>
+<th>PCOD</th>
+<th>Vitamins</th>
+<th>Cholesterol</th>
+<th>Liver/Kidney</th>
+</tr>
+
+{% for row in data %}
+<tr>
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+<td>{{ row[3] }}</td>
+<td>{{ row[4] }}</td>
+<td>{{ row[5] }}</td>
+<td>{{ row[6] }}</td>
+<td>{{ row[7] }}</td>
+<td>{{ row[8] }}</td>
+<td>{{ row[9] }}</td>
+<td>{{ row[10] }}</td>
+<td>{{ row[11] }}</td>
+<td>{{ row[12] }}</td>
+<td>{{ row[13] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+</body>
+</html>

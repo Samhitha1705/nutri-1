@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NutriSense AI - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>🥗 Welcome to NutriSense AI</h1>
+    {% set hour = (now.hour if now is defined else 12) %}
+    <p>
+        {% if hour < 12 %}
+            Good Morning!
+        {% elif hour < 17 %}
+            Good Afternoon!
+        {% else %}
+            Good Evening!
+        {% endif %}
+    </p>
+    <p>Track your BMI and get personalized diet recommendations.</p>
+
+    <form method="POST" action="/login">
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="example@email.com" required>
+
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p style="text-align:center; margin-top:15px;">
+        Don't have an account? <a href="/register">Register here</a>
+    </p>
+</div>
+</body>
+</html>

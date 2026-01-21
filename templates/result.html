@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMI Result - NutriSense AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Hello, {{ session.get('user_name') }}!</h2>
+    <a href="/dashboard"><button>Back to Dashboard</button></a>
+    <a href="/history"><button>View History</button></a>
+    <a href="/logout"><button>Logout</button></a>
+    <hr>
+
+    <h3>Your BMI Report</h3>
+    <p><strong>BMI:</strong> {{ bmi }}</p>
+    <p><strong>Category:</strong> {{ category }}</p>
+    <p><strong>Calorie Needs:</strong> {{ calorie }} kcal/day</p>
+
+    <h3>Diet / Food Recommendations</h3>
+    <ul>
+        {% for item in diet %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - NutriSense AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Welcome, {{ name }}!</h2>
+    <a href="/history"><button>View History</button></a>
+    <a href="/logout"><button>Logout</button></a>
+    <hr>
+
+    <h3>Enter Your Metrics</h3>
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+    <form method="POST" action="/dashboard">
+        <label>Height (cm):</label>
+        <input type="number" name="height" step="0.1" required><br><br>
+
+        <label>Weight (kg):</label>
+        <input type="number" name="weight" step="0.1" required><br><br>
+
+        <label>Activity Level:</label>
+        <select name="activity" required>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select><br><br>
+
+        <h4>Health Conditions (optional)</h4>
+        <label>Blood Pressure:</label>
+        <select name="bp">
+            <option value="Normal">Normal</option>
+            <option value="High">High</option>
+        </select><br><br>
+
+        <label>Blood Sugar:</label>
+        <select name="sugar">
+            <option value="Normal">Normal</option>
+            <option value="High">High/Diabetes</option>
+        </select><br><br>
+
+        <label>Thyroid:</label>
+        <select name="thyroid">
+            <option value="Normal">Normal</option>
+            <option value="Hypothyroid">Hypothyroid</option>
+            <option value="Hyperthyroid">Hyperthyroid</option>
+        </select><br><br>
+
+        <label>PCOD (Female only):</label>
+        <select name="pcod">
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+        </select><br><br>
+
+        <label>Vitamin Deficiencies (Ctrl+click multiple):</label>
+        <select name="vitamins" multiple>
+            <option value="iron">Iron</option>
+            <option value="vitamin D">Vitamin D</option>
+            <option value="vitamin B12">Vitamin B12</option>
+        </select><br><br>
+
+        <label>Cholesterol:</label>
+        <select name="cholesterol">
+            <option value="Normal">Normal</option>
+            <option value="High">High</option>
+        </select><br><br>
+
+        <label>Liver/Kidney Issues:</label>
+        <select name="liver_kidney">
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+        </select><br><br>
+
+        <button type="submit">Predict BMI & Get Diet Recommendation</button>
+    </form>
+</div>
+</body>
+</html>
